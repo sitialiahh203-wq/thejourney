@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Siti Aliah">
+  <meta name="keywords" content="Siti Aliah, Sistem Informasi Kota Cerdas, Smart City, TJKT, Web Developer, IT Support">
+  <title>Siti Aliah Journey In The World Of Smart Cities</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --ink:       #1A1814;
+      --ink-soft:  #4A4640;
+      --ink-muted: #8A857E;
+      --cream:     #F7F4EF;
+      --cream-dark:#EDE9E2;
+      --teal:      #1B6B5A;
+      --teal-light:#E4F0EC;
+      --teal-mid:  #2E9276;
+      --gold:      #C9A84C;
+      --gold-light:#FBF5E6;
+      --white:     #FFFFFF;
+      --border:    rgba(26,24,20,0.10);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* ── READING BAR ── */
+    .reading-bar {
+      position: fixed; top: 0; left: 0; height: 3px;
+      background: linear-gradient(90deg, var(--teal), var(--gold));
+      z-index: 999; width: 0%; transition: width 0.1s linear;
+    }
+
+    /* ── NAV ── */
+    .top-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(247,244,239,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; height: 52px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px; font-weight: 700; color: var(--ink);
+      text-decoration: none; letter-spacing: -0.3px;
+    }
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a {
+      font-size: 12px; font-weight: 500; color: var(--ink-muted);
+      text-decoration: none; letter-spacing: 0.5px; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--teal); }
+
+    /* ── HERO ── */
+    .hero {
+      padding-top: 52px;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-left {
+      background: var(--teal);
+      display: flex; align-items: flex-end; justify-content: center;
+      padding: 0 0 0 0;
+      position: relative; overflow: hidden;
+    }
+    /* Background pattern pada hero kiri */
+    .hero-left::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(circle at 30% 70%, rgba(200,168,76,0.18) 0%, transparent 60%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.06) 0%, transparent 50%);
+    }
+    .hero-photo-wrap {
+      position: relative; z-index: 1;
+      width: 100%; max-width: 380px;
+      margin: 0 auto;
+      display: flex; align-items: flex-end; justify-content: center;
+      height: calc(100vh - 52px);
+    }
+    .hero-photo {
+      width: 100%;
+      height: 90%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    /* Fallback jika foto belum ada */
+    .hero-photo-placeholder {
+      width: 220px; height: 220px; border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      border: 3px dashed rgba(255,255,255,0.3);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.5); font-size: 13px; text-align: center;
+      margin-bottom: 4rem;
+      gap: 8px;
+    }
+    .hero-photo-placeholder svg { opacity: 0.4; }
+    /* Gold accent strip */
+    .hero-gold-strip {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--gold), rgba(201,168,76,0.4));
+    }
+
+    /* HERO RIGHT */
+    .hero-right {
+      background: var(--white);
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 4rem 3.5rem 4rem 4rem;
+      position: relative;
+    }
+    .hero-eyebrow {
+      font-size: 11px; font-weight: 600; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--teal);
+      margin-bottom: 1.25rem;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block;
+      width: 28px; height: 2px; background: var(--teal);
+    }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 4vw, 52px);
+      font-weight: 700; color: var(--ink);
+      line-height: 1.1; letter-spacing: -1px;
+      margin-bottom: 1rem;
+    }
+    .hero-name em {
+      font-style: italic; color: var(--teal);
+      display: block; font-weight: 400;
+    }
+    .hero-tagline {
+      font-size: 15px; color: var(--ink-soft);
+      line-height: 1.8; max-width: 400px;
+      margin-bottom: 2rem;
+      border-left: 3px solid var(--gold);
+      padding-left: 1rem;
+    }
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2.5rem; }
+    .chip {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.5px;
+      padding: 5px 12px; border-radius: 20px;
+      border: 1px solid var(--border); color: var(--ink-soft);
+      background: var(--cream);
+    }
+    .chip.teal { background: var(--teal-light); color: var(--teal); border-color: transparent; }
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 0; border: 1px solid var(--border); border-radius: 10px;
+      overflow: hidden;
+    }
+    .hero-stat {
+      padding: 1rem; text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .hero-stat:last-child { border-right: none; }
+    .hero-stat-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px; font-weight: 700; color: var(--teal);
+      line-height: 1;
+    }
+    .hero-stat-label { font-size: 10px; color: var(--ink-muted); margin-top: 4px; line-height: 1.4; }
+
+    /* ── ARTICLE BODY ── */
+    .article-wrap {
+      max-width: 820px; margin: 0 auto;
+      padding: 5rem 2rem 6rem;
+    }
+
+    /* ── SECTIONS ── */
+    .section {
+      margin-bottom: 4rem;
+      position: relative;
+    }
+    .section-marker {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 1.25rem;
+    }
+    .section-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: var(--teal); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; flex-shrink: 0;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px; font-weight: 700; color: var(--ink);
+      letter-spacing: -0.5px;
+    }
+    .section-body {
+      font-size: 15.5px; color: var(--ink-soft);
+      line-height: 1.85;
+    }
+    .section-body p + p { margin-top: 1rem; }
+
+    /* DIVIDER */
+    .section-divider {
+      width: 100%; height: 1px;
+      background: linear-gradient(90deg, var(--teal), transparent);
+      margin-bottom: 4rem; opacity: 0.3;
+    }
+
+    /* PKL CARD */
+    .pkl-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem 1.75rem;
+      margin-top: 1.5rem;
+    }
+    .pkl-card-head {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 1.25rem;
+    }
+    .pkl-logo {
+      width: 40px; height: 40px; border-radius: 8px;
+      background: var(--teal-light); color: var(--teal);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+    .pkl-company { font-size: 14px; font-weight: 600; color: var(--ink); }
+    .pkl-role { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+    .pkl-tasks {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 8px; list-style: none;
+    }
+    .pkl-task {
+      font-size: 13px; color: var(--ink-soft);
+      display: flex; align-items: flex-start; gap: 8px; line-height: 1.5;
+    }
+    .pkl-task::before {
+      content: '✓'; color: var(--teal);
+      font-weight: 700; font-size: 12px;
+      flex-shrink: 0; margin-top: 1px;
+    }
+
+    /* TECH STACK */
+    .tech-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      gap: 10px; margin-top: 1.5rem;
+    }
+    .tech-item {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1rem 0.75rem;
+      text-align: center; transition: border-color 0.2s, transform 0.2s;
+    }
+    .tech-item:hover { border-color: var(--teal); transform: translateY(-2px); }
+    .tech-icon { font-size: 22px; margin-bottom: 6px; }
+    .tech-name { font-size: 11px; font-weight: 600; color: var(--ink-soft); }
+
+    /* PROYEK CARDS */
+    .project-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 1.5rem; }
+    .proj-card {
+      border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; text-decoration: none; color: inherit;
+      transition: box-shadow 0.2s, transform 0.2s;
+      background: var(--white);
+      display: block;
+    }
+    .proj-card:hover { box-shadow: 0 8px 24px rgba(27,107,90,0.12); transform: translateY(-3px); }
+    .proj-card-header {
+      padding: 1.25rem 1.25rem 0.75rem;
+      background: linear-gradient(135deg, var(--teal), var(--teal-mid));
+      position: relative;
+    }
+    .proj-card-icon { font-size: 28px; margin-bottom: 6px; display: block; }
+    .proj-card-name { font-size: 14px; font-weight: 600; color: #fff; }
+    .proj-card-body { padding: 1rem 1.25rem; }
+    .proj-card-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.6; margin-bottom: 10px; }
+    .proj-card-link { font-size: 11px; color: var(--teal); font-weight: 600; display: flex; align-items: center; gap: 4px; }
+
+    /* SMART CITY PILLARS */
+    .pillar-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 10px; margin-top: 1.5rem;
+    }
+    .pillar {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1rem 1.25rem;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .pillar-ico {
+      font-size: 20px; flex-shrink: 0; margin-top: 1px;
+    }
+    .pillar-text { font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
+    .pillar-text strong { color: var(--ink); font-weight: 600; display: block; margin-bottom: 2px; }
+
+    /* VISI KARIER */
+    .career-list { display: flex; flex-direction: column; gap: 10px; margin-top: 1.5rem; }
+    .career-item {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 10px; padding: 0.875rem 1.125rem;
+    }
+    .career-num {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--teal-light); color: var(--teal);
+      font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .career-name { font-size: 14px; font-weight: 500; color: var(--ink); }
+
+    /* PENUTUP QUOTE */
+    .closing-quote {
+      background: var(--teal);
+      border-radius: 14px; padding: 2.5rem 2.5rem;
+      margin-top: 2rem; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .closing-quote::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 160px; color: rgba(255,255,255,0.06);
+      position: absolute; top: -20px; left: 20px;
+      line-height: 1; font-weight: 700;
+    }
+    .closing-quote-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px; font-style: italic;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.7; position: relative; z-index: 1;
+      max-width: 540px; margin: 0 auto;
+    }
+    .closing-quote-author {
+      font-size: 12px; color: rgba(255,255,255,0.5);
+      margin-top: 1rem; font-weight: 500;
+      letter-spacing: 1px; text-transform: uppercase;
+      position: relative; z-index: 1;
+    }
+
+    /* FOOTER */
+    .article-footer {
+      background: var(--ink); color: rgba(255,255,255,0.6);
+      padding: 2rem; text-align: center;
+      font-size: 12px; letter-spacing: 0.5px;
+    }
+    .article-footer a { color: var(--gold); text-decoration: none; }
+
+    /* FADE IN ANIMATION */
+    .fade-in {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { height: 60vw; min-height: 260px; }
+      .hero-photo-wrap { height: 100%; }
+      .hero-right { padding: 2.5rem 1.5rem; }
+      .hero-stats { grid-template-columns: repeat(3,1fr); }
+      .tech-grid { grid-template-columns: repeat(3,1fr); }
+      .project-cards { grid-template-columns: 1fr; }
+      .pkl-tasks { grid-template-columns: 1fr; }
+      .pillar-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- READING PROGRESS BAR -->
+<div class="reading-bar" id="readingBar"></div>
+
+<!-- NAV -->
+<nav class="top-nav">
+  <a href="#" class="nav-logo">Siti Aliah</a>
+  <div class="nav-links">
+    <a href="#perjalanan">Journey</a>
+    <a href="#proyek">Projects</a>
+    <a href="#smartcity">Smart City</a>
+    <a href="#karier">Career</a>
+  </div>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero">
+  <!-- KIRI: FOTO -->
+  <div class="hero-left">
+    <div class="hero-photo-wrap">
+      <img
+        src="aliah.jpg"
+        alt="Foto Siti Aliah"
+        class="hero-photo"
+        onerror="this.style.display='none'; document.getElementById('photo-fallback').style.display='flex';"
+      />
+      <div class="hero-photo-placeholder" id="photo-fallback" style="display:none">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+        </svg>
+        <span>aliah.jpg</span>
+      </div>
+    </div>
+    <div class="hero-gold-strip"></div>
+  </div>
+
+  <!-- KANAN: TEXT -->
+  <div class="hero-right">
+    <div class="hero-eyebrow">Artikel Portofolio</div>
+
+    <h1 class="hero-name">
+      Siti Aliah
+      <em>Dari TJKT ke Smart City</em>
+    </h1>
+
+    <p class="hero-tagline">
+      Lulusan SMKN 1 Gebang yang percaya bahwa teknologi bukan sekadar kode
+      melainkan solusi nyata untuk kehidupan masyarakat yang lebih baik.
+    </p>
+
+    <div class="hero-chips">
+      <span class="chip teal">TJKT Alumni</span>
+      <span class="chip teal">Web Developer</span>
+      <span class="chip teal">Smart City Enthusiast</span>
+      <span class="chip">IT Support</span>
+      <span class="chip">Sistem Informasi</span>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-val">2+</div>
+        <div class="hero-stat-label">Proyek Web Aktif</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">5</div>
+        <div class="hero-stat-label">Teknologi Dikuasai</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">1</div>
+        <div class="hero-stat-label">PKL di Industri</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ ARTIKEL ══════════════ -->
+<main class="article-wrap">
+
+  <!-- AWAL KETERTARIKAN -->
+  <div id="perjalanan" class="section fade-in">
+    <div class="section-marker">
+      <div class="section-icon">🌱</div>
+      <h2 class="section-title">Awal Ketertarikan terhadap Dunia Teknologi</h2>
+    </div>
+    <div class="section-body">
+      <p>
+        Ketertarikan Siti Aliah terhadap teknologi dimulai sejak menempuh pendidikan di jurusan <strong>Teknik Jaringan Komputer dan Telekomunikasi (TJKT)</strong> di SMKN 1 Gebang. Selama masa sekolah, ia mempelajari berbagai materi yang berkaitan dengan perangkat keras komputer, sistem operasi, jaringan komputer, serta dasar-dasar telekomunikasi.
+      </p>
+      <p>
+        Melalui pembelajaran tersebut, ia mulai memahami bagaimana teknologi bekerja di balik berbagai layanan digital yang digunakan masyarakat setiap hari. Rasa ingin tahu yang tinggi membuatnya tidak hanya belajar di dalam kelas, tetapi juga mencari berbagai sumber belajar tambahan untuk memperluas pengetahuan dan keterampilannya.
+      </p>
+      <p>
+        Baginya, <strong>teknologi bukan hanya tentang perangkat komputer dan jaringan</strong>, melainkan juga tentang bagaimana teknologi dapat memberikan solusi terhadap berbagai permasalahan yang dihadapi masyarakat.
+      </p>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- PKL -->
+  <div class="section fade-in">
+    <div class="section-marker">
+      <div class="section-icon">💼</div>
+      <h2 class="section-title">Pengalaman sebagai IT Support Intern</h2>
+    </div>
+    <div class="section-body">
+      <p>
+        Sebagai bagian dari proses pembelajaran, Siti Aliah menjalani Praktik Kerja Lapangan (PKL) di <strong>ANS Computer</strong> sebagai IT Support Intern. Pengalaman ini menjadi salah satu langkah penting dalam memahami dunia kerja secara langsung.
+      </p>
+      <p>
+        Melalui pengalaman tersebut, ia belajar bahwa kemampuan teknis harus didukung dengan kemampuan komunikasi dan pemecahan masalah yang baik. Setiap permasalahan yang dihadapi pengguna membutuhkan pendekatan yang berbeda dan solusi yang tepat.
+      </p>
+    </div>
+
+    <div class="pkl-card">
+      <div class="pkl-card-head">
+        <div class="pkl-logo">🖥️</div>
+        <div>
+          <div class="pkl-company">ANS Computer</div>
+          <div class="pkl-role">IT Support Intern · Praktik Kerja Lapangan</div>
+        </div>
+      </div>
+      <ul class="pkl-tasks">
+        <li class="pkl-task">Instalasi sistem operasi komputer</li>
+        <li class="pkl-task">Perawatan perangkat keras</li>
+        <li class="pkl-task">Troubleshooting perangkat bermasalah</li>
+        <li class="pkl-task">Instalasi perangkat lunak</li>
+        <li class="pkl-task">Membantu pengguna menyelesaikan masalah teknis</li>
+        <li class="pkl-task">Dokumentasi laporan teknis</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- TEKNOLOGI WEB -->
+  <div class="section fade-in">
+    <div class="section-marker">
+      <div class="section-icon">⚡</div>
+      <h2 class="section-title">Mengenal Dunia Pengembangan Website</h2>
+    </div>
+    <div class="section-body">
+      <p>
+        Selain mempelajari jaringan komputer, Siti Aliah mulai tertarik pada pengembangan website sebagai salah satu bentuk implementasi teknologi digital. Menurutnya, membuat website bukan hanya tentang menulis kode, tetapi juga tentang <strong>merancang solusi yang mudah digunakan dan memberikan manfaat nyata</strong>.
+      </p>
+    </div>
+
+    <div class="tech-grid">
+      <div class="tech-item">
+        <div class="tech-icon">🌐</div>
+        <div class="tech-name">HTML</div>
+      </div>
+      <div class="tech-item">
+        <div class="tech-icon">🎨</div>
+        <div class="tech-name">CSS</div>
+      </div>
+      <div class="tech-item">
+        <div class="tech-icon">⚙️</div>
+        <div class="tech-name">JavaScript</div>
+      </div>
+      <div class="tech-item">
+        <div class="tech-icon">🐘</div>
+        <div class="tech-name">PHP</div>
+      </div>
+      <div class="tech-item">
+        <div class="tech-icon">🗄️</div>
+        <div class="tech-name">MySQL</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- PROYEK -->
+  <div id="proyek" class="section fade-in">
+    <div class="section-marker">
+      <div class="section-icon">🚀</div>
+      <h2 class="section-title">Mengembangkan Proyek Sistem Informasi</h2>
+    </div>
+    <div class="section-body">
+      <p>
+        Sebagai bagian dari proses belajar dan pengembangan kemampuan, Siti Aliah aktif membuat berbagai proyek berbasis website yang berfokus pada <strong>pelayanan masyarakat dan transformasi digital</strong>.
+      </p>
+    </div>
+
+    <div class="project-cards">
+      <a href="https://sitialiahh.gt.tc" target="_blank" class="proj-card">
+        <div class="proj-card-header">
+          <span class="proj-card-icon">📋</span>
+          <div class="proj-card-name">Sistem Pengaduan Masyarakat<br>Gebang Mekar</div>
+        </div>
+        <div class="proj-card-body">
+          <p class="proj-card-desc">Platform berbasis web untuk memudahkan masyarakat menyampaikan laporan dan pengaduan secara online lebih cepat dan terstruktur.</p>
+          <span class="proj-card-link">🌐 sitialiahh.gt.tc →</span>
+        </div>
+      </a>
+
+      <a href="https://myportofolio-sitialiah.netlify.app" target="_blank" class="proj-card">
+        <div class="proj-card-header" style="background: linear-gradient(135deg, #2E4A7A, #4A6FA5)">
+          <span class="proj-card-icon">👩‍💻</span>
+          <div class="proj-card-name">Portofolio Pribadi<br>Siti Aliah</div>
+        </div>
+        <div class="proj-card-body">
+          <p class="proj-card-desc">Website portofolio pribadi yang menampilkan profil, keterampilan, pengalaman, serta proyek-proyek yang telah dikerjakan.</p>
+          <span class="proj-card-link">🌐 myportofolio-sitialiah.netlify.app →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- SMART CITY -->
+  <div id="smartcity" class="section fade-in">
+    <div class="section-marker">
+      <div class="section-icon">🏙️</div>
+      <h2 class="section-title">Ketertarikan pada Konsep Smart City</h2>
+    </div>
+    <div class="section-body">
+      <p>
+        Salah satu bidang yang saat ini menjadi fokus ketertarikan Siti Aliah adalah <strong>Smart City atau Kota Cerdas</strong> — konsep pembangunan kota yang memanfaatkan teknologi informasi dan komunikasi untuk meningkatkan kualitas hidup masyarakat, efisiensi layanan publik, serta pengelolaan sumber daya yang lebih baik.
+      </p>
+      <p>
+        Ketertarikannya muncul karena ia melihat bahwa teknologi memiliki peran besar dalam menjawab berbagai tantangan nyata yang dihadapi masyarakat sehari-hari.
+      </p>
+    </div>
+
+    <div class="pillar-grid">
+      <div class="pillar">
+        <div class="pillar-ico">⏱️</div>
+        <div class="pillar-text"><strong>Pelayanan Publik Lambat</strong>Digitalisasi mempercepat proses birokrasi dan mempermudah akses warga.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-ico">📊</div>
+        <div class="pillar-text"><strong>Pengelolaan Data</strong>Sistem informasi yang baik membuat data kota lebih terstruktur dan dapat dimanfaatkan.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-ico">🤝</div>
+        <div class="pillar-text"><strong>Komunikasi Warga & Pemerintah</strong>Platform digital menjembatani aspirasi masyarakat ke pemerintah secara langsung.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-ico">🏗️</div>
+        <div class="pillar-text"><strong>Pengawasan Infrastruktur</strong>Sensor dan IoT memungkinkan pemantauan kondisi kota secara real-time.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- AKADEMIK -->
+  <div class="section fade-in">
+    <div class="section-marker">
+      <div class="section-icon">🎓</div>
+      <h2 class="section-title">Melanjutkan Perjalanan Akademik</h2>
+    </div>
+    <div class="section-body">
+      <p>
+        Sebagai bentuk komitmen untuk terus berkembang, Siti Aliah melanjutkan pendidikan pada program studi <strong>Sistem Informasi Kota Cerdas</strong>. Pilihan tersebut sejalan dengan minat yang telah ia bangun sejak di bangku sekolah memadukan teknologi informasi dengan kebutuhan masyarakat melalui solusi digital yang inovatif.
+      </p>
+      <p>
+        Melalui pendidikan tersebut, ia berharap dapat memperdalam pemahaman mengenai Sistem Informasi, Basis Data, Pemrograman, Analisis Data, IoT, Smart Governance, Smart Environment, dan Transformasi Digital.
+      </p>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- KARIER -->
+  <div id="karier" class="section fade-in">
+    <div class="section-marker">
+      <div class="section-icon">🎯</div>
+      <h2 class="section-title">Visi dan Tujuan Karier</h2>
+    </div>
+    <div class="section-body">
+      <p>
+        Di masa depan, Siti Aliah bercita-cita untuk berkarier di bidang teknologi informasi dan berkontribusi dalam pengembangan sistem yang memberikan dampak positif bagi masyarakat. Selain membangun kemampuan teknis, ia juga berupaya meningkatkan kemampuan komunikasi, kerja sama tim, dan pemecahan masalah.
+      </p>
+    </div>
+
+    <div class="career-list">
+      <div class="career-item"><div class="career-num">1</div><div class="career-name">IT Support</div></div>
+      <div class="career-item"><div class="career-num">2</div><div class="career-name">Network Administrator Junior</div></div>
+      <div class="career-item"><div class="career-num">3</div><div class="career-name">Helpdesk Technician</div></div>
+      <div class="career-item"><div class="career-num">4</div><div class="career-name">System Administrator</div></div>
+      <div class="career-item"><div class="career-num">5</div><div class="career-name">Pengembang Sistem Informasi</div></div>
+      <div class="career-item"><div class="career-num">1</div><div class="career-name">Web Developer</div></div>
+    </div>
+  </div>
+
+  <!-- PENUTUP -->
+  <div class="section fade-in" style="margin-bottom:0">
+    <div class="closing-quote">
+      <p class="closing-quote-text">
+        Teknologi akan terus berkembang, sehingga proses belajar tidak boleh berhenti setelah menyelesaikan pendidikan formal.
+      </p>
+      <div class="closing-quote-author"> Siti Aliah, SMKN 1 Gebang · TJKT</div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="article-footer">
+  <p>© 2026 Siti Aliah · Portofolio &amp; Artikel · 
+    <a href="https://myportofolio-sitialiah.netlify.app" target="_blank">myportofolio-sitialiah.netlify.app</a>
+  </p>
+</footer>
+
+<script>
+  // READING PROGRESS BAR
+  window.addEventListener('scroll', () => {
+    const total = document.body.scrollHeight - window.innerHeight;
+    const progress = (window.scrollY / total) * 100;
+    document.getElementById('readingBar').style.width = progress + '%';
+  });
+
+  // FADE IN ON SCROLL
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
